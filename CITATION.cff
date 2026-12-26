@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use TimevaultCert or its Pure-Init Lean 4.37.0 B+-tree CoW locking, Speculative Traversal Locking, Global TSO, Multi-Version RCU, and time-travel proofs and reference engine, please cite it as below."
+type: software
+title: "TimevaultCert: Pure-Init Lean 4.37.0 Verification of Timevault B+-Tree and Multi-Version RCU (arXiv:2611.41404)"
+version: "1.0.0"
+date-released: "2026-12-26"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/timevaultcert-frontier"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "Timevault"
+  - "B+-tree"
+  - "Read-Copy-Update"
+  - "Multi-Version RCU"
+  - "Speculative Traversal Locking"
+  - "Total Store Order"
+  - "time-travel queries"
+  - "Lean 4"
+  - "formal verification"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide, autoImplicit = false on owned
+  libs) formal verification and stdlib-only Python exact-rational / outward-interval reference
+  engine for Constantin Pestka and Marcus Paradies (LMU Munich, arXiv:2611.41404), "Timevault:
+  A B+-Tree with RCU-based Multi-Versioning" (2026-11-30). Consumes verbatim vendored
+  ConstellationCore v1.8.0 (DOI 10.5281/zenodo.25642332; 7/13 pillars: Protocol, MemLayout, RatQ,
+  CertComb, WireJson, PairwiseWitness, BugCert; 30 canon refs, 0 duplicates, PIN_VERIFIED) to
+  certify all five pillars (P1-P5): P1 expanded CoW Write Lock Set, MemLayout page bounds, Lemmas
+  1-3, STL retry ceiling r_max < h, and exact RatQ split-decay bound s(h) < alpha / (1 - 2/b)
+  for b > 2 (W1-W2); P2 Lemma 4 W_Above path equivalence, Lemma 5 disjoint write commutativity,
+  Theorem 1 Global TSO, and Theorem 2 RMW age T_RW - 1 (W3); P3 Protocol.TransSys MV-RCU model
+  of TryQuiesce(), EpochMono watermarks, Lemma 6 visibility, Theorem 3 direct traversal, QSBR-only
+  singleton collapse, and Theorem 4 safe GC (W4, W5, W7); P4 Theorem 5 RCUTimeTravelLoad exactness,
+  Theorem 6 atomic ranges, Theorem 7 single-key monotonicity across WW/RR/RW/WR, Theorem 8
+  barriers, and fail-closed outward bound gate (W6, W8); and P5 TV09 compositional safety, TV10
+  Anti-Goodhart Dual-TCB dominance, W1-W8 pairwise separation, and 8/8 BugCert disproofs (B01-B08).
+  Proves 156 audited project-owned public theorems (76 zero-axiom [], 80 [propext], 0
+  Classical.choice, 0 Quot.sound), 45 anonymous Challenge.lean examples with 45 #guard_msgs axiom
+  pins (25 [], 20 [propext]), 8/8 lowercase failing negative controls (lean/neg/), 128/128 balanced
+  golden vectors verified bit-for-bit against python/timevault_engine.py (r = 1.0, 0.0 drift),
+  4/4 red-team classes (RT1-RT4), strictly read-only Channel-1 Connectome MV-RCU audit, and
+  0.7605% Tier-1 Dual-TCB (39 / 5,128 project LOC; 10,297 full-repo LOC excluding 5,169 LOC
+  vendored canon, 0-LOC delta vs rc). Independent personal research by Jordan D. Endres with AI
+  assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by
+  Constantin Pestka, Marcus Paradies, LMU Munich, Google LLC, Google DeepMind, Alphabet Inc., or
+  Springer Nature / Nature Portfolio.

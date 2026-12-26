@@ -1,0 +1,158 @@
+{
+  "schema_version": "timevaultcert.verify_all.v1",
+  "paper_arxiv": "2611.41404",
+  "ok": true,
+  "strict": true,
+  "vendor_pin": {
+    "ok": true,
+    "version": "1.8.0",
+    "sha256": "6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9",
+    "bytes": 285720
+  },
+  "lean_verification": {
+    "ok": true,
+    "lake_build_ok": true,
+    "verify_axioms_rc": 0,
+    "challenge_rc": 0,
+    "verify_axioms_pins": 156,
+    "challenge_pins": 45,
+    "namespace_axiom_splits": {
+      "TimevaultCert": [
+        1,
+        1
+      ],
+      "TimevaultCert.BugInjection": [
+        2,
+        1
+      ],
+      "TimevaultCert.BugInjection.B01": [
+        5,
+        0
+      ],
+      "TimevaultCert.BugInjection.B02": [
+        5,
+        0
+      ],
+      "TimevaultCert.BugInjection.B03": [
+        5,
+        0
+      ],
+      "TimevaultCert.BugInjection.B04": [
+        5,
+        0
+      ],
+      "TimevaultCert.BugInjection.B05": [
+        5,
+        0
+      ],
+      "TimevaultCert.BugInjection.B06": [
+        5,
+        0
+      ],
+      "TimevaultCert.BugInjection.B07": [
+        5,
+        0
+      ],
+      "TimevaultCert.BugInjection.B08": [
+        3,
+        2
+      ],
+      "TimevaultCert.Core": [
+        1,
+        52
+      ],
+      "TimevaultCert.Proofs": [
+        34,
+        24
+      ]
+    },
+    "disallowed_axioms": []
+  },
+  "golden_vectors_parity": {
+    "ok": true,
+    "emitted_sha256": "4a3f3cea543362afd41605cf6cfff7ccea6a8927c9a60a83d3ed8f21a67218f5",
+    "disk_sha256": "4a3f3cea543362afd41605cf6cfff7ccea6a8927c9a60a83d3ed8f21a67218f5",
+    "total_vectors": 128,
+    "passed_vectors": 128,
+    "scalar_comparisons": 868,
+    "agreement_rate": 1.0,
+    "pearson_r": 1.0,
+    "max_abs_drift": 0.0
+  },
+  "negative_controls": {
+    "ok": true,
+    "total": 8,
+    "passed": 8,
+    "results": [
+      {
+        "file": "neg_01_b01_non_cow_wls_claimed_no_lost_write.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_02_b02_premature_unlock_claimed_newest.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_03_b03_pre_lock_tc_claimed_tso.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_04_b04_qsbr_tgc_as_tsa_claimed_safe.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_05_b05_illegal_blocker_claimed_mono.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_06_b06_out_of_window_tt_claimed_atomic.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_07_b07_twl_claimed_gc_live.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_08_b08_float_mirage_claimed_certified_valid.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      }
+    ]
+  },
+  "dual_tcb": {
+    "ok": true,
+    "disk_receipt_parity_ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_spec_loc": 39,
+    "project_owned_loc": 5128,
+    "tier1_percent": 0.7605,
+    "vendored_canon_loc": 5169,
+    "full_repo_loc": 10297,
+    "self_test_passed": 8,
+    "self_test_total": 8
+  },
+  "comparator": {
+    "ok": true,
+    "comparator_hash": "26af2105b0e5e1836492fc072f909c71cd52a504dcf51c081e97d24f93048e84",
+    "theorem_count": 45
+  },
+  "redteam_suite": {
+    "ok": true
+  },
+  "channel1_audit": {
+    "ok": true
+  },
+  "hygiene": {
+    "ok": true,
+    "root_lean_toolchain_absent": true,
+    "crlf_files": [],
+    "leaks": []
+  }
+}

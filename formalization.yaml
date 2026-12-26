@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "TimevaultCert: Pure-Init Lean 4.37.0 Verification of Timevault B+-Tree and Multi-Version RCU (arXiv:2611.41404)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide, autoImplicit = false on
+    owned libs) formal verification and stdlib-only Python exact-rational / outward-interval
+    reference engine for Constantin Pestka and Marcus Paradies (LMU Munich, arXiv:2611.41404),
+    "Timevault: A B+-Tree with RCU-based Multi-Versioning" (2026-11-30). Consumes verbatim vendored
+    `ConstellationCore v1.8.0` (DOI 10.5281/zenodo.25642332; 7/13 pillars: `Protocol`, `MemLayout`,
+    `RatQ`, `CertComb`, `WireJson`, `PairwiseWitness`, `BugCert`; 30 canon references, 0 duplicate
+    candidates, `PIN_VERIFIED`) to formalize all five pillars: P1 expanded CoW Write Lock Set,
+    `ConstellationCore.MemLayout` page/slot bounds, Lemmas 1-3 (`lemma_w_newest_nodes`,
+    `lemma_atomic_mod`, `lemma_w_conflict_serial`), STL retry ceiling `r_max < h`, and exact `RatQ`
+    geometric split-decay bound `s(h) < alpha / (1 - 2/b)` for `b > 2` (W1-W2); P2 Lemma 4
+    (`lemma_equiv_read_paths`, chained `W_Above` routing invariance), Lemma 5 (`lemma_w_non_conflict`),
+    Theorem 1 (`theorem_tso`), and Theorem 2 (`theorem_rw_r_age`) (W3); P3 `ConstellationCore.Protocol`
+    `TransSys` model of MV-RCU `TryQuiesce()`, `EpochMono` across `(TC, TP, TVis, min TSA, TGC)`,
+    Lemma 6 (`lemma_tvisi`), Theorem 3 (`coro_version_chain`), QSBR-only singleton window collapse,
+    and Theorem 4 (`theo_safe_gc`) (W4, W5, W7); P4 Theorem 5 (`theo_tt`), Theorem 6 (`theo_atomicity`
+    and wait-free regular range queries at `T_tt = TVis_i`), Theorem 7 (`theo_kv_monotonic` across
+    WW/RR/RW/WR), Theorem 8 (`theo_barrier`), and fail-closed outward bound gate `tvOutwardLeGate_sound`
+    (W6, W8); and P5 TV09 compositional 5-pillar safety, TV10 Anti-Goodhart Dual-TCB dominance,
+    W1-W8 pairwise separation, and 8/8 `BugCert` disproofs (`B01`-`B08`). Across 26 positive Pure-Init
+    Lean modules under `lean/` (`lake_dir = "lean"`, 25 project-owned + 1 verbatim vendored
+    `ConstellationCoreSingle.lean`, 86/86 Lake jobs), proves 156 audited project-owned public
+    theorems (76 zero-axiom `[]`, 80 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`), restates
+    45 anonymous headline examples with 45 `#guard_msgs` axiom pins (`25 []`, `20 [propext]`) in
+    `lean/Challenge.lean`, refutes 8/8 lowercase failing negative controls (`lean/neg/neg_01..08_*.lean`),
+    verifies 128/128 Lean-emitted balanced golden vectors bit-for-bit against `python/timevault_engine.py`
+    (`agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`), passes 4/4 red-team classes
+    (`RT1-RT4`), runs a strictly read-only Channel-1 Connectome MV-RCU audit (`?mode=ro`, 0 external
+    writes, 0 B GPU), and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 0.7605% (39 / 5,128
+    project-owned LOC excluding 5,169 LOC vendored canon; 10,297 full-repo LOC, full-repo ratio
+    0.3788%, 0-LOC delta vs. `rc trust-audit boundary`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.DB"
+    - "cs.DC"
+    - "cs.LO"
+    - "cs.DS"
+  msc2020:
+    - "68P05"
+    - "68Q85"
+    - "68V15"
+    - "68M14"
+
+sources:
+  - title: "Timevault: A B+-Tree with RCU-based Multi-Versioning"
+    authors:
+      - "Constantin Pestka"
+      - "Marcus Paradies"
+    id: "https://arxiv.org/abs/2611.41404"
+    type: "preprint"
+    location: "Lemmas 1-6, Theorems 1-8, Write Lock Set, Speculative Traversal Locking, QSBR & Multi-Version RCU, Time-Travel Queries & Barriers"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "none"
+    note: "Primary theoretical reference formalized in Pure-Init Lean 4.37.0 (156 audited project-owned public theorems across P1-P5, 8 BugCert disproofs B01-B08, and sharpness witnesses W1-W8) and verified 1:1 against 128 balanced golden vectors."
+  - title: "ConstellationCore v1.8.0: Shared Pure-Init Lean 4 Verification Canon (13 Pillars)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25642332"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (285,720 B, 5,169 stripped code LOC / 6,392 raw lines, commit c7649d4a74aa5957b36f86ef0da3687dc8571024, SHA-256 6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25642332"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.8.0 across 7/13 pillars (Protocol, MemLayout, RatQ, CertComb,
+      WireJson, PairwiseWitness, BugCert; 30 canon references, 0 duplicate candidates) for transition
+      systems and EpochMono, page/slot memory layout bounds, exact rational arithmetic, compositional
+      checkers, LF-safe JSON serialization, pairwise witness separation, and BugCert disproofs.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json multi-kernel replay convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        8/8 `BugCert` disproofs (`B01-B08`), 8/8 lowercase failing negative controls
+        (`lean/neg/neg_01..08_*.lean`), Lean-to-Python exact golden-vector parity (128 balanced
+        vectors across 8 families), stdlib-only Python exact rational + `math.nextafter` outward
+        IEEE-754 interval engine (`python/timevault_engine.py`), 4-class red-team suite
+        (`RT1-RT4`), strictly read-only Channel-1 Connectome MV-RCU audit, 8/8 Anti-Goodhart
+        Dual-TCB self-tests, and multi-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Python 3 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, negative controls, BugCert disproofs, golden-vector parity
+    checks, and independent kernel replays were machine-verified. Independent personal research by
+    Jordan D. Endres; not affiliated with, endorsed by, or sponsored by Constantin Pestka, Marcus
+    Paradies, LMU Munich, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 26 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 25
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 86/86 Lake jobs,
+    0 `sorry`, 0 Mathlib), 8 lowercase failing negative controls (`lean/neg/neg_01..08_*.lean`),
+    128 Lean-emitted balanced golden vectors (`agreement_rate = 1.0`, `pearson_r = 1.0`,
+    `max_abs_drift = 0.0`), stdlib-only Python `python/{timevault_engine,verify_parity,redteam_suite}.py`,
+    read-only `scripts/channel1_connectome_mvrcu_audit.py`, and 12 pytest unit/red-team/governance
+    tests. `lean/VerifyAxioms.lean` audits all 156 project-owned public theorems (76 `[]`, 80
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`). `lean/Challenge.lean` restates 45
+    anonymous headline examples and axiom-pins 45 headline theorems (25 `[]`, 20 `[propext]`,
+    0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "TimevaultCert.Proofs.lemma_w_newest_nodes"
+      file: "lean/TimevaultCert/Proofs/StlAndCowLocking.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.lemma_atomic_mod"
+      file: "lean/TimevaultCert/Proofs/StlAndCowLocking.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.lemma_w_conflict_serial"
+      file: "lean/TimevaultCert/Proofs/StlAndCowLocking.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.tvNodePageLayoutSafe_sound"
+      file: "lean/TimevaultCert/Proofs/StlAndCowLocking.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.stl_split_decay_ceiling_spec"
+      file: "lean/TimevaultCert/Proofs/StlAndCowLocking.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.lemma_equiv_read_paths"
+      file: "lean/TimevaultCert/Proofs/GlobalTsoAndPaths.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.lemma_w_non_conflict"
+      file: "lean/TimevaultCert/Proofs/GlobalTsoAndPaths.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.theorem_tso"
+      file: "lean/TimevaultCert/Proofs/GlobalTsoAndPaths.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.theorem_rw_r_age"
+      file: "lean/TimevaultCert/Proofs/GlobalTsoAndPaths.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.mvRcu_inv_reachable"
+      file: "lean/TimevaultCert/Proofs/MvRcuAndSafeGc.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.mvRcu_no_epoch_rollback"
+      file: "lean/TimevaultCert/Proofs/MvRcuAndSafeGc.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.lemma_tvisi"
+      file: "lean/TimevaultCert/Proofs/MvRcuAndSafeGc.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.coro_version_chain"
+      file: "lean/TimevaultCert/Proofs/MvRcuAndSafeGc.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.theo_safe_gc"
+      file: "lean/TimevaultCert/Proofs/MvRcuAndSafeGc.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.theo_tt"
+      file: "lean/TimevaultCert/Proofs/TimeTravelAndBarriers.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.theo_atomicity"
+      file: "lean/TimevaultCert/Proofs/TimeTravelAndBarriers.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.theo_kv_monotonic"
+      file: "lean/TimevaultCert/Proofs/TimeTravelAndBarriers.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.theo_barrier"
+      file: "lean/TimevaultCert/Proofs/TimeTravelAndBarriers.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Core.tvOutwardLeGate_sound"
+      file: "lean/TimevaultCert/Core.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.tv10_dual_tcb_dominance"
+      file: "lean/TimevaultCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.Proofs.pairwise_w1_to_w8_strictly_distinct"
+      file: "lean/TimevaultCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.BugInjection.tv_all_eight_bugs_disproved"
+      file: "lean/TimevaultCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "TimevaultCert.timevaultcert_frontier_complete_pack"
+      file: "lean/TimevaultCert.lean"
+      sorry_count: 0

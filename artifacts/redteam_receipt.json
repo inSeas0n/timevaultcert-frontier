@@ -1,0 +1,58 @@
+{
+  "classes": [
+    {
+      "class": "RT1_cow_wls_stl_memlayout",
+      "cow_missed_conflicts": 0,
+      "cow_trials": 500,
+      "memlayout_checks_ok": true,
+      "non_cow_lost_writes_exposed": 455,
+      "passed": true,
+      "stl_trials": 200,
+      "stl_violations": 0
+    },
+    {
+      "class": "RT2_mvrcu_grace_period_uaf",
+      "illegal_blockers_rejected": 35,
+      "inv_violations": 0,
+      "passed": true,
+      "rollback_violations": 0,
+      "total_steps": 4000,
+      "traces": 80,
+      "uaf_violations": 0
+    },
+    {
+      "barrier_violations": 0,
+      "class": "RT3_time_travel_tso_barriers",
+      "kv_mono_violations": 0,
+      "passed": true,
+      "range_exact_matches": 400,
+      "range_trials": 400
+    },
+    {
+      "class": "RT4_bugcert_w1_to_w8_and_float_mirage",
+      "live_nextafter_verdict": "UNRESOLVED_NUMERICAL",
+      "passed": true,
+      "w8_exact_ceiling": "48/775",
+      "w8_verdict": "UNRESOLVED_NUMERICAL",
+      "witnesses": {
+        "B01_non_cow_wls_lost_write": true,
+        "B02_premature_replaced_unlock": true,
+        "B03_pre_lock_tc_increment": true,
+        "B04_qsbr_tgc_as_tsa_uaf": true,
+        "B05_illegal_gc_blocker_rollback": true,
+        "B06_out_of_window_tt_torn": true,
+        "B07_twl_stalls_readonly_gc": true,
+        "B08_float64_split_decay_mirage": true
+      },
+      "witnesses_passed": 8,
+      "witnesses_total": 8
+    }
+  ],
+  "gpu_vram_mib": 0,
+  "paper_arxiv": "2611.41404",
+  "passed_classes": 4,
+  "schema_version": "timevaultcert.redteam_receipt.v1",
+  "seed": 261141404,
+  "status": "PASS",
+  "total_classes": 4
+}

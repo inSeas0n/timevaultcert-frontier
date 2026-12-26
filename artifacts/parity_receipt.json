@@ -1,0 +1,48 @@
+{
+  "agreement_rate": 1.0,
+  "failures": [],
+  "families": {
+    "cow_wls_conflicts": {
+      "passed": 16,
+      "total": 16
+    },
+    "global_tso_and_rmw": {
+      "passed": 16,
+      "total": 16
+    },
+    "memlayout_page_cert": {
+      "passed": 16,
+      "total": 16
+    },
+    "mvrcu_quiesce_steps": {
+      "passed": 16,
+      "total": 16
+    },
+    "outward_bound_gate": {
+      "passed": 16,
+      "total": 16
+    },
+    "qsbr_blocker_liveness": {
+      "passed": 16,
+      "total": 16
+    },
+    "stl_split_decay_series": {
+      "passed": 16,
+      "total": 16
+    },
+    "time_travel_and_barriers": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "golden_sha256": "4a3f3cea543362afd41605cf6cfff7ccea6a8927c9a60a83d3ed8f21a67218f5",
+  "max_abs_drift": 0.0,
+  "paper_arxiv": "2611.41404",
+  "passed_vectors": 128,
+  "pearson_r": 1.0,
+  "scalar_comparisons": 868,
+  "schema_version": "timevaultcert.parity_receipt.v1",
+  "sha256_sidecar_ok": true,
+  "status": "PASS",
+  "total_vectors": 128
+}

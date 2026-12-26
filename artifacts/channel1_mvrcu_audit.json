@@ -1,0 +1,41 @@
+{
+  "events_replayed": 76,
+  "external_writes": 0,
+  "gpu_vram_mib": 0,
+  "live_ev_rows": 75,
+  "live_reflex_keys": 1,
+  "mvrcu_cluster_bridge": {
+    "active_blockers": [
+      20,
+      39
+    ],
+    "final_tc": 76,
+    "final_tgc_ro": 20,
+    "final_tsa_ro": 20,
+    "final_tvis_ro": 76,
+    "inv_violations": 0,
+    "quiesce_calls": 80,
+    "ro_thread_gc_live": true,
+    "threads": 4,
+    "uaf_violations": 0
+  },
+  "ok": true,
+  "paper_arxiv": "2611.41404",
+  "read_only_enforced": true,
+  "schema_version": "timevaultcert.channel1_audit.v1",
+  "source_mode": "live_readonly",
+  "stl_and_memlayout_bridge": {
+    "canonical_page_4k_safe": true,
+    "outward_bound_verdict": "CERTIFIED_VALID",
+    "stl_ceiling_float": 0.06193548,
+    "stl_s4_float": 0.06193542
+  },
+  "time_travel_range_bridge": {
+    "range_queries_checked": 3,
+    "range_queries_exact": 3,
+    "snapshots_pinned": [
+      20,
+      39
+    ]
+  }
+}

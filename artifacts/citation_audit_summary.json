@@ -1,0 +1,120 @@
+{
+  "schema_version": "timevaultcert.citation_audit.v1",
+  "ok": true,
+  "status": "CORRECT",
+  "manuscript": "docs/REPORT.md",
+  "parse_model": "gemini-4-neon-xhigh",
+  "compare_model": "gemini-4-neon-xhigh",
+  "claim_model": "gemini-4-neon-xhigh",
+  "total_references": 9,
+  "academic_references": 8,
+  "software_references_skipped": 1,
+  "verified_correct": 8,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "claims_unsupported": 0,
+  "claims_inconclusive": 0,
+  "needs_web_search": 0,
+  "claim_entailment": {
+    "checked_total": 66,
+    "supported": 40,
+    "contradicted": 0,
+    "inconclusive": 0,
+    "no_fulltext": 26,
+    "note": "8/8 academic references verified CORRECT directly via CrossRef + OpenAlex (0 MINOR_INCONSISTENCY, 0 MAJOR_INCONSISTENCY, 0 fabricated/unresolved); ref-9 (ConstellationCore v1.8.0, Zenodo 10.5281/zenodo.25642332) skipped as software and verified via local LF SHA-256 pin and web search. Across 3 downloaded open-access PDFs (ref-2 Sewell et al. 2010 via OpenAlex, ref-6 Wu et al. 2019 via OpenAlex, and ref-8 Pestka & Paradies 2026 arXiv:2611.41404 via arXiv), 40/40 PDF-grounded claims were SUPPORTED (0 CONTRADICTED, 0 INCONCLUSIVE), with 26 NO_FULLTEXT for closed-access refs and software ref-9."
+  },
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "citation": "Lamport (1979), IEEE Trans. Computers C-28(9):690-691",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2054739713",
+      "doi": "10.1109/tc.1979.1675439",
+      "fulltext_checked": false,
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-2",
+      "citation": "Sewell et al. (2010), CACM 53(7):89-97",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2085773946",
+      "doi": "10.1145/1785414.1785443",
+      "fulltext_checked": true,
+      "fulltext_source": "openalex"
+    },
+    {
+      "ref_id": "ref-3",
+      "citation": "Desnoyers et al. (2012), IEEE TPDS 23(2):375-382",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2015574046",
+      "doi": "10.1109/tpds.2011.159",
+      "fulltext_checked": false,
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-4",
+      "citation": "Leis et al. (2016), DaMoN '16, pp. 1-8",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2412642011",
+      "doi": "10.1145/2933349.2933352",
+      "fulltext_checked": false,
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-5",
+      "citation": "Binna et al. (2018), SIGMOD '18, pp. 521-534",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2799221749",
+      "doi": "10.1145/3183713.3196896",
+      "fulltext_checked": false,
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-6",
+      "citation": "Wu, Ni & Jiang (2019), EuroSys '19, pp. 1-16",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2945912251",
+      "doi": "10.1145/3302424.3303955",
+      "fulltext_checked": true,
+      "fulltext_source": "openalex"
+    },
+    {
+      "ref_id": "ref-7",
+      "citation": "Kim et al. (2019), ASPLOS '19, pp. 779-792",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2934940564",
+      "doi": "10.1145/3297858.3304040",
+      "fulltext_checked": false,
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-8",
+      "citation": "Pestka & Paradies (2026), arXiv:2611.41404",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W7241941074",
+      "doi": "10.48550/arxiv.2611.41404",
+      "fulltext_checked": true,
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-9",
+      "citation": "Endres (2026), ConstellationCore v1.8.0, Zenodo 10.5281/zenodo.25642332",
+      "status": "SKIPPED",
+      "matched_source": "local_pin_sha256_and_web_search",
+      "openalex_id": null,
+      "doi": "10.5281/zenodo.25642332",
+      "fulltext_checked": false,
+      "fulltext_source": null
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "TimevaultCert: Pure-Init Lean 4.37.0 Verification of Timevault B+-Tree and Multi-Version RCU (arXiv:2611.41404)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>, <code>autoImplicit = false</code> on owned libs) formal verification and stdlib-only Python exact-rational / outward-interval reference engine grounded in Constantin Pestka and Marcus Paradies (LMU Munich, <code>arXiv:2611.41404</code>), <em>Timevault: A B+-Tree with RCU-based Multi-Versioning</em> (2026-11-30). Consuming verbatim vendored <code>ConstellationCore v1.8.0</code> (DOI <code>10.5281/zenodo.25642332</code>; 7/13 pillars: <code>Protocol</code>, <code>MemLayout</code>, <code>RatQ</code>, <code>CertComb</code>, <code>WireJson</code>, <code>PairwiseWitness</code>, <code>BugCert</code>; 30 canon refs, 0 duplicates, <code>PIN_VERIFIED</code>), <code>TimevaultCert</code> certifies all five pillars (<code>P1</code>–<code>P5</code>): expanded CoW Write Lock Set, <code>MemLayout</code> page bounds, Lemmas 1–3, STL retry ceiling <code>r_max &lt; h</code>, and exact <code>RatQ</code> split-decay bound; Lemma 4 <code>W_Above</code> path equivalence, Lemma 5 disjoint commutativity, Theorem 1 Global TSO, and Theorem 2 RMW age; <code>Protocol.TransSys</code> MV-RCU <code>TryQuiesce()</code> model, <code>EpochMono</code> watermarks, Lemma 6, Theorem 3, QSBR-only singleton window collapse, and Theorem 4 safe GC; Theorems 5–8 time-travel exactness, atomic range snapshots, single-key monotonicity across WW/RR/RW/WR, barriers, and fail-closed outward bound gate; and TV09/TV10 compositional safety, Anti-Goodhart Dual-TCB dominance, and 8/8 <code>BugCert</code> disproofs (<code>B01</code>–<code>B08</code>).</p><p>Across 26 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (25 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 86/86 Lake jobs), the campaign establishes <strong>156</strong> audited project-owned public theorems (<strong>76</strong> zero-axiom <code>[]</code>, <strong>80</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>), <strong>45</strong> anonymous headline restatements with <strong>45</strong> <code>#guard_msgs</code> axiom pins (<code>25 []</code>, <code>20 [propext]</code>) in <code>lean/Challenge.lean</code>, <strong>8/8</strong> <code>BugCert</code> disproofs (<code>B01</code>–<code>B08</code>), <strong>8/8</strong> lowercase failing negative controls under <code>lean/neg/</code>, and <strong>128/128</strong> Lean-emitted balanced golden vectors verified bit-for-bit against <code>python/timevault_engine.py</code> (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>), alongside <strong>4/4</strong> red-team classes (<code>RT1</code>–<code>RT4</code>; 4,000 MV-RCU steps, 0 UAF) and a strictly read-only Channel-1 Connectome MV-RCU audit. Anti-Goodhart Dual-TCB accounting places Tier-1 specifications at <strong>0.7605%</strong> (39 / 5,128 project-owned code LOC, excluding 5,169 LOC vendored canon; 5-strata repo total 10,297 LOC, full-repo ratio 0.3788%, 0-LOC delta vs. <code>rc trust-audit boundary</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, negative controls, BugCert disproofs, golden-vector parity checks, and independent kernel audits were machine-verified. Not affiliated with, endorsed by, or sponsored by Constantin Pestka, Marcus Paradies, LMU Munich, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "Timevault",
+    "B+-tree",
+    "Read-Copy-Update",
+    "Multi-Version RCU",
+    "Speculative Traversal Locking",
+    "Total Store Order",
+    "time-travel queries",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25642332",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.41404",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

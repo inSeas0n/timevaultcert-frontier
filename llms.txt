@@ -1,0 +1,17 @@
+# TimevaultCert — Pure-Init Lean 4.37.0 Verification of Timevault B+-Tree & MV-RCU (`arXiv:2611.41404`)
+> Formal 5-pillar proofs (P1-P5), 8 BugCert disproofs (B01-B08), stdlib-only Python exact-rational engine, 4-class red-team suite (RT1-RT4), and read-only Channel-1 audit for Pestka & Paradies (LMU Munich, arXiv:2611.41404), consuming verbatim ConstellationCore v1.8.0 (7/13 pillars: Protocol, MemLayout, RatQ, CertComb, WireJson, PairwiseWitness, BugCert; 30 refs, 0 duplicates).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; unaffiliated with authors/LMU Munich/Google/DeepMind/Alphabet/Springer Nature.
+> Version: `v1.0.0` (local git seal) | Canon: Core v1.8.0 (DOI 10.5281/zenodo.25642332)
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 26 positive modules (25 project + 1 vendored `ConstellationCoreSingle.lean` v1.8.0, 86/86 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide, `autoImplicit = false` on owned libs)
+- Theorems: 156 project public (76 `[]`, 80 `[propext]`, 0 Classical.choice, 0 Quot.sound); 0 orphaned Tier-1 specs
+- Palomar `lean/Challenge.lean`: 45 anonymous `example`s, 45 `#guard_msgs` pins (25 `[]`, 20 `[propext]`); `comparator.json` locked across 29 Lean/Lake files
+- Golden parity: 128/128 balanced vectors across 8 families (868 scalar checks, `agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`)
+- Anti-Goodhart Dual TCB (36 files, 0-LOC delta vs `rc`): Tier-1 39 LOC (`0.7605% <= 5.00%` of 5,128 project LOC) + Tier-2 834 + Proofs 2,171 + Host 2,084 = 5,128; + 5,169 vendor = 10,297 (`0.3788%`)
+- Controls: 8/8 `BugCert` (`B01-B08`), 8/8 `lean/neg/neg_01..08_*.lean` (`rc = 1`), 8/8 `trust_audit` self-tests, 4/4 `RT1-RT4` (4,000 MV-RCU steps, 0 UAF), 12/12 pytest, 0 `ruff`/`ty`, `PIN_VERIFIED`
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean`, `lean/TimevaultCert/Spec/SecuritySpec.lean`, `lean/TimevaultCert/Proofs/*.lean`
+- `lean/TimevaultCert/BugInjection/{B01..B08,All}.lean`, `python/{timevault_engine,verify_parity,redteam_suite}.py`
+- `scripts/{channel1_connectome_mvrcu_audit,trust_audit,verify_all}.py`, `docs/{REPORT,TRUSTED_BASE}.md`, `comparator.json`, `formalization.yaml`
