@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "lean_check_level": "KERNEL_PARANOID",
+  "paranoid": true,
+  "palomar_ready": true,
+  "check_ux": true,
+  "kernels_passed": [
+    "con-leche",
+    "con-ron",
+    "lean-kernel-challenge",
+    "leanchecker-paranoid",
+    "nanoda_bin"
+  ],
+  "kernels_skipped": [
+    "lean4lean:incompatible_olean_header_v4.37.0"
+  ],
+  "repos_root": ".",
+  "site_root": "jordanendres.com",
+  "include_staging": true,
+  "online": false,
+  "total_repos": 1,
+  "failed_repos": 0,
+  "repos": [
+    {
+      "repo": "timevaultcert-frontier",
+      "staging": true,
+      "repo_verified": true,
+      "doi_synced": true,
+      "sha256_policy": "full",
+      "sha256_verified": true,
+      "sha256_count": 80,
+      "ux_checked": true,
+      "ux_clean": true,
+      "readme_bytes": 7907,
+      "readme_badges": 4,
+      "readme_max_para_words": 66,
+      "llms_txt_bytes": 2282,
+      "lean_lexical_clean": true,
+      "lean_total_files": 34,
+      "lean_pos_files": 26,
+      "lean_neg_files": 8,
+      "lean_pos_theorems": 588,
+      "comparator_hash": "26af2105b0e5e1836492fc072f909c71cd52a504dcf51c081e97d24f93048e84",
+      "kernels_passed": [
+        "con-leche",
+        "con-ron",
+        "lean-kernel-challenge",
+        "leanchecker-paranoid",
+        "nanoda_bin"
+      ],
+      "kernels_skipped": [
+        "lean4lean:incompatible_olean_header_v4.37.0"
+      ],
+      "paranoid_checked_files": 1,
+      "paranoid_theorems_checked": 45,
+      "palomar_ready": true,
+      "tex_files": 0,
+      "tex_thm_envs": 0,
+      "version": "1.0.0",
+      "violations": []
+    }
+  ],
+  "site_violations": []
+}
