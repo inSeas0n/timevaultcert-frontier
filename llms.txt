@@ -1,4 +1,5 @@
 # TimevaultCert — Pure-Init Lean 4.37.0 Verification of Timevault B+-Tree & MV-RCU (`arXiv:2611.41404`)
+> DOI (`v1.0.0`): https://doi.org/10.5281/zenodo.25647813 | Concept: https://doi.org/10.5281/zenodo.25647812
 > Formal 5-pillar proofs (P1-P5), 8 BugCert disproofs (B01-B08), stdlib-only Python exact-rational engine, 4-class red-team suite (RT1-RT4), and read-only Channel-1 audit for Pestka & Paradies (LMU Munich, arXiv:2611.41404), consuming verbatim ConstellationCore v1.8.0 (7/13 pillars: Protocol, MemLayout, RatQ, CertComb, WireJson, PairwiseWitness, BugCert; 30 refs, 0 duplicates).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; unaffiliated with authors/LMU Munich/Google/DeepMind/Alphabet/Springer Nature.
 > Version: `v1.0.0` (local git seal) | Canon: Core v1.8.0 (DOI 10.5281/zenodo.25642332)
